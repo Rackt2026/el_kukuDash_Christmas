@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#131a3e">
+<title>九九ダッシュ クリスマス版｜サンタと星空へ！</title>
+<style>
+@font-face{font-family:"Computer Modern";src:url(data:font/woff;base64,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) format("woff");font-display:swap}
+:root{color-scheme:dark;--navy:#131a3e;--light:#faf6ff;--muted:#c9cae7;--gold:#ffce71;--green:#8bf4bf;--pink:#ffafbc;--line:#ffffff23;--math:"Computer Modern","CMU Serif",Georgia,serif;--jp:"Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 53% -20%,#57466d 0,transparent 70%),#0d1230;color:var(--light);font:16px/1.6 var(--jp)}
+main{width:min(1170px,100%);padding:clamp(15px,3vw,34px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:2px 0 17px}
+.tag{color:var(--gold);font-size:.71rem;letter-spacing:.17em;font-weight:900}
+h1,h2,h3,p{margin:0} h1{font-size:clamp(1.5rem,4.8vw,2.8rem);font-weight:900;line-height:1.12} h1 span{font-size:.62em;font-weight:750;color:#ffefc2;white-space:nowrap} h2{font-size:clamp(1.38rem,3.7vw,2rem);line-height:1.3}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(320px,1fr);gap:16px;align-items:start}
+.scene,.panel{border:1px solid var(--line);border-radius:24px;background:#171e43;box-shadow:0 20px 56px #0609196c;min-width:0}
+.scene{overflow:hidden;position:relative;aspect-ratio:600/510;background:#14204a}
+.scene svg{width:100%;height:100%;position:absolute;inset:0;display:block}
+.plot{position:absolute;left:5%;right:5%;bottom:3.5%;display:flex;align-items:center;gap:9px;background:#111939e8;border:1px solid #ffffff3c;border-radius:100px;padding:5px 13px;font-size:clamp(.68rem,2vw,.85rem);white-space:nowrap}
+.plot progress{flex:1;min-width:30px;max-width:100%;height:8px;appearance:none;background:#ffffff26;border:0;border-radius:20px;overflow:hidden}
+progress::-webkit-progress-bar{background:#ffffff25;border-radius:20px}progress::-webkit-progress-value{background:var(--gold);border-radius:20px}progress::-moz-progress-bar{background:var(--gold);border-radius:20px}
+#ship{transition:transform .42s cubic-bezier(.25,.84,.37,1)}
+.ship-bob{animation:sleighIdle 2.4s ease-in-out infinite;transform-origin:190px 45px}
+.santa-wave{animation:santaWave 2.7s ease-in-out infinite;transform-origin:128px 28px}
+.deer-legs-a,.deer-legs-b{animation:deerStep .82s ease-in-out infinite;transform-origin:36px 51px}
+.deer-legs-b{animation-direction:reverse}
+.deer-float-a{animation:deerFloat 1.05s ease-in-out infinite}
+.deer-float-b{animation:deerFloat 1.05s -.4s ease-in-out infinite}
+@keyframes sleighIdle{0%,100%{transform:translateY(1px) rotate(-.55deg)}50%{transform:translateY(-7px) rotate(1.1deg)}}
+@keyframes santaWave{0%,45%,100%{transform:rotate(0deg)}58%{transform:rotate(-23deg)}71%{transform:rotate(-9deg)}82%{transform:rotate(-26deg)}}
+@keyframes deerStep{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@keyframes deerFloat{0%,100%{transform:translateY(1.5px)}50%{transform:translateY(-4px)}}
+.course{border:0;padding:0;margin:0 0 12px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.course legend{padding:0;margin:0 0 6px;font-weight:800}
+.course label{display:flex;align-items:center;gap:7px;padding:9px 8px;background:#27335b;border:1px solid #65739f;border-radius:12px;cursor:pointer;min-height:45px}
+.course input{width:1rem;height:1rem;margin:0;accent-color:#ffcf75}
+.course label:has(input:checked){background:#424362;border-color:#ffcf75;color:#fff3d2}
+#ship.landing{transition-timing-function:cubic-bezier(.52,.03,.86,.57)}
+#encore,#encore-flight,#encore-spark,#party{opacity:0;pointer-events:none}
+.celebrate #ship{animation:depart 1.25s ease-in forwards}
+.santa-grumble{display:none}
+.ride-home .santa-grumble{display:inline}
+.ride-home .santa-eye-normal{display:none}
+.ride-home .santa-wave{animation:none;transform:rotate(16deg)}
+.ride-home #ship{animation:rideHome 2.65s 1.95s cubic-bezier(.37,.15,.58,1) forwards}
+.ride-home .deer-legs-a,.ride-home .deer-legs-b{animation-duration:.58s}
+.ride-home .santa-puff{animation:huff 1.05s 2.14s ease-out both}
+#grumble-close{opacity:0;pointer-events:none}
+#grumble-face{transform-origin:300px 251px}
+.ride-home #grumble-close{animation:grumbleClose 1.95s ease-out both}
+.ride-home #grumble-face{animation:grumbleFace 1.95s ease-out both}
+.ride-home .nose-cloud{animation:noseCloud .64s ease-out both;transform-origin:365px 259px}
+.ride-home .nose-cloud.left{animation-delay:.46s}
+.ride-home .nose-cloud.right{animation-delay:.83s}
+.nose-cloud{opacity:0}
+@keyframes grumbleClose{0%{opacity:0}15%,79%{opacity:1}100%{opacity:0}}
+@keyframes grumbleFace{0%{transform:scale(.57)}19%{transform:scale(1.06)}29%,81%{transform:scale(1)}100%{transform:scale(.84)}}
+@keyframes noseCloud{0%{opacity:0;transform:translateY(-6px) scale(.75)}25%{opacity:1}100%{opacity:0;transform:translateY(36px) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.ride-home #grumble-close{animation:none;opacity:1}.ride-home #grumble-face,.ride-home .nose-cloud{animation:none}}
+@keyframes huff{0%{opacity:0;transform:translate(5px,2px)}24%{opacity:1}100%{opacity:0;transform:translate(-11px,-9px)}}
+@keyframes rideHome{
+ 0%,15%{transform:translate(var(--x),var(--y))}
+ 34%{transform:translate(calc(var(--x) + 31px),var(--y))}
+ 100%{transform:translate(635px,var(--y))}
+}
+@media(prefers-reduced-motion:reduce){
+ .ride-home #ship{animation:none;transition:none}
+ .ride-home .santa-puff{animation:none;opacity:0}
+}
+@keyframes depart{0%{transform:translate(var(--x),var(--y)) scale(1)}70%{transform:translate(365px,-80px) scale(.4);opacity:1}100%{transform:translate(505px,-140px) scale(.1);opacity:0}}
+.celebrate #party{animation:glow 6.8s ease-out forwards}
+@keyframes glow{0%,15%{opacity:0}35%,85%{opacity:1}100%{opacity:.85}}
+.celebrate #encore{transform-origin:300px 263px;animation:returnSanta 4.8s cubic-bezier(.22,.8,.38,1) forwards}
+@keyframes returnSanta{0%,25%{transform:translate(245px,-160px) scale(.12);opacity:0}28%{opacity:1}43%,85%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(0,40px) scale(.76);opacity:0}}
+#right-closed{opacity:0}
+.celebrate #right-open{animation:openEye 4.8s step-end forwards}
+.celebrate #right-closed{animation:shutEye 4.8s step-end forwards}
+@keyframes openEye{0%,81%,100%{opacity:1}68%{opacity:0}}
+@keyframes shutEye{0%,81%,100%{opacity:0}68%{opacity:1}}
+.celebrate #encore-spark{animation:winkSpark 4.8s ease-out forwards}
+@keyframes winkSpark{0%,66%,85%,100%{opacity:0}70%,78%{opacity:1}}
+.celebrate #encore-flight{animation:finalFlight 7.3s ease-in forwards}
+@keyframes finalFlight{0%,62%{transform:translate(-160px,294px) scale(.92);opacity:0}67%{opacity:1}79%{transform:translate(148px,170px) scale(.84);opacity:1}91%{transform:translate(447px,66px) scale(.18);opacity:1}100%{transform:translate(468px,93px) scale(.025);opacity:0}}
+.scene .greeting{position:absolute;z-index:1;top:8%;left:2%;right:2%;margin:0;text-align:center;white-space:nowrap;pointer-events:none;opacity:0;color:#fff1bc;font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:clamp(1.55rem,5vw,3.6rem);letter-spacing:-.035em;line-height:1.18;text-shadow:0 2px 0 #93364b,0 0 18px #ffd37c,0 3px 18px #121437}
+.celebrate .greeting{animation:greeting 7.3s ease-out forwards}
+@keyframes greeting{0%,31%{opacity:0;transform:translateY(14px) scale(.94)}43%,100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){
+ .celebrate #ship,.celebrate #encore-flight{animation:none;opacity:0}
+ .celebrate #encore,.celebrate #encore-spark,.celebrate .greeting,.celebrate #party,.celebrate #right-closed{animation:none;opacity:1}
+ .celebrate #right-open{animation:none;opacity:0}
+}
+.panel{padding:clamp(16px,2vw,24px);min-height:450px}
+.kicker{color:var(--gold);font-size:.8rem;letter-spacing:.13em;font-weight:850}
+.sub{color:var(--muted);font-size:.9rem;margin:.5rem 0 .9rem}
+.rule{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:.9rem}
+.rule b{font-size:1.1rem;color:var(--gold);width:24px;flex-shrink:0;text-align:center}
+.controls{margin-top:15px}
+label{display:block;font-size:.83rem;color:var(--muted);margin:8px 0 4px}
+input,button{font:inherit;border:0}input{background:#0e1535;color:var(--light);border:1px solid #ffffff51;border-radius:12px;min-width:0}
+input:focus-visible, button:focus-visible, summary:focus-visible{outline:3px solid #80f4da;outline-offset:2px}
+button{cursor:pointer;border-radius:12px;min-height:42px;background:#303a63;color:var(--light);font-weight:750;touch-action:manipulation}
+button:hover{filter:brightness(1.16)}button:disabled{cursor:default;filter:none;opacity:.65}
+.primary{color:#321d35;background:var(--gold);font-weight:900;min-height:48px;padding:0 18px}
+.ghost{padding:0 12px;border:1px solid var(--line);background:#151c3f;font-size:.83rem}
+#nickname{width:100%;height:42px;padding:0 12px}
+.full{width:100%;margin-top:12px}.tiny{color:var(--muted);font-size:.75rem;margin-top:7px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.stat{background:#111735;padding:5px 5px;text-align:center;border-radius:12px;border:1px solid var(--line);font-size:.69rem;color:var(--muted)}
+.stat strong{font-size:1.19rem;line-height:1.3;color:var(--light);display:block;font-variant-numeric:tabular-nums}
+.equation{text-align:center;font-family:var(--math);font-size:clamp(2.9rem,7.5vw,4.8rem);line-height:1.13;color:var(--gold);letter-spacing:.05em;margin:8px 0}
+form>.row{display:grid;grid-template-columns:1fr .8fr;gap:8px}
+#answer{height:48px;text-align:center;font-size:1.4rem;font-family:var(--math)}
+#feedback{min-height:1.7em;color:var(--muted);text-align:center;font-size:.86rem;margin:5px 0 7px}
+#feedback.yes{color:var(--green)}#feedback.no{color:var(--pink)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.keypad button{min-height:37px;font-size:1.1rem;font-family:var(--math)}
+.keypad button[data-key="clear"],.keypad button[data-key="delete"]{font-family:var(--jp);font-size:.78rem}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.actions button{flex:1 0 auto}
+#result .total{font-size:clamp(2rem,6vw,3.4rem);color:var(--gold);font-weight:900;line-height:1.2;margin:13px 0 7px}
+#errors{max-height:160px;overflow:auto;color:var(--muted);font-size:.87rem;padding-left:1.2rem}
+#ranking{margin-top:14px;padding-top:9px;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:800;color:#ffdeb1}
+#scores{font-size:.84rem;margin:8px 0;padding-left:24px;color:var(--muted)}
+#scores li{padding:2px 0}
+.footer{font-size:.72rem;color:var(--muted);padding-top:9px}
+@media(max-width:740px){.grid{grid-template-columns:1fr;gap:9px}.scene{aspect-ratio:600/440;max-height:300px}.scene svg{object-fit:contain}.panel{min-height:0}.keypad button{min-height:42px}header{align-items:center;margin-bottom:10px}}
+@media(max-width:390px){main{padding:10px}.scene{max-height:226px}.panel{padding:12px}.stat strong{font-size:1rem}.rule{font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important}}
+
+@media(max-width:740px) and (orientation:portrait){
+ main{padding:10px 10px max(10px,env(safe-area-inset-bottom))}
+ .scene{aspect-ratio:2/1;max-height: min(230px,28svh)}
+ .panel{padding:12px}
+ #play .stats{gap:5px}
+ #play .equation{font-size:clamp(2.65rem,12vw,3.9rem);margin:5px 0}
+ #play .keypad button{min-height:44px}
+ #play #feedback{margin:3px 0 5px}
+ #play .actions{margin-top:7px}
+}
+</style>
+</head>
+<body><main>
+<header><div><div class="tag">まなびやつばめ　|　クリスマス特別編</div><h1>九九ダッシュ <span>サンタと星空へ！</span></h1></div></header>
+<div class="grid">
+<div class="scene" id="scene">
+<svg viewBox="0 0 600 510" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#14193f"/><stop offset=".7" stop-color="#4b537e"/><stop offset="1" stop-color="#a06e97"/></linearGradient>
+<radialGradient id="moon"><stop stop-color="#fff5de"/><stop offset="1" stop-color="#ffdb8b"/></radialGradient>
+<linearGradient id="snow" x2="0" y2="1"><stop stop-color="#fffafb"/><stop offset="1" stop-color="#9dc8ea"/></linearGradient>
+<path id="star" d="M0-7 1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z"/>
+<g id="pine"><path d="M0-68 24-27 15-30 31-9 21-12 36 5H-36l15-17-10 3 16-21-9 3Z" fill="#25586b"/><path d="m0-68 20 34-14-6L0-36l-17 3ZM-18-23l18 4 20-4 9 12L4-13l-12 7-18-6Z" fill="#e5f6ff"/><path d="M-4 5h8v10h-8Z" fill="#4f5979"/></g>
+<g id="house"><path d="M-32 0v46h64V0M16-13v-21h9v27" fill="#765676"/><path d="M-38 2 0-31 38 2 32 8 0-21-31 8Z" fill="#edfaff"/><path d="M-21 14h13v13h-13Zm29 0h13v13H8Z" fill="#ffcc75"/><path d="M-4 32h12v14H-4Z" fill="#3e446e"/></g>
+<g id="deer" stroke-linecap="round" stroke-linejoin="round">
+<path class="deer-legs-a" d="M23 51l-7 18 7 7m26-29 5 17 10 5" stroke="#764a42" stroke-width="6" fill="none"/>
+<path class="deer-legs-b" d="M31 50l6 16-6 10m22-26-2 17-8 8" stroke="#815348" stroke-width="6" fill="none"/>
+<path d="M20 41 8 31l4 16" fill="#eccead"/>
+<ellipse cx="34" cy="43" rx="23" ry="13" fill="#b6815f"/>
+<path d="M45 47q4-14 5-22l11 2-2 18" fill="#b6815f"/>
+<path d="M53 23Q47 7 48 4m3 12-8-3m13 9q3-13 9-18m-7 11 8-3" fill="none" stroke="#e6c199" stroke-width="3"/>
+<path d="M53 27q-11-2-18-4 3 10 15 12" fill="#cb916f"/>
+<path d="M54 24q8-5 15 1l10 7q4 3-1 9-14 5-23-4Z" fill="#cc9874"/>
+<path d="M60 35q7-4 16-2l4 4q-2 7-11 4Z" fill="#eed4b3"/>
+<circle cx="65" cy="29" r="2" fill="#281c30"/><circle cx="80" cy="34" r="4" fill="#fc696d"/>
+<path d="M48 34l12 7" stroke="#a33250" stroke-width="4"/><circle cx="57" cy="42" r="2.8" fill="#ffdc7b"/>
+</g></defs>
+<rect width="600" height="510" fill="url(#sky)"/>
+<path d="M-15 129q122-81 242-42T610 40" stroke="#a19cd1" stroke-opacity=".23" stroke-width="19" fill="none"/>
+<path d="M-3 166q160-74 290-36t318-58" stroke="#a0d8e0" stroke-opacity=".12" stroke-width="11" fill="none"/>
+<circle cx="466" cy="96" r="63" fill="#ffdd99" opacity=".14"/><circle cx="466" cy="96" r="49" fill="url(#moon)"/>
+<circle cx="447" cy="81" r="5" fill="#f6b76f" opacity=".33"/><circle cx="483" cy="108" r="9" fill="#f6b76f" opacity=".27"/><circle cx="451" cy="120" r="3" fill="#f6b76f" opacity=".32"/>
+<g id="stars" fill="#fff1ce"></g>
+<path d="M0 343 94 252l87 93 77-59 92 72 104-130 146 113v169H0Z" fill="#414b77"/>
+<path d="m29 321 65-69 54 59-39-21-14 10-11-17Zm377-34 48-59 56 49-49-24-8 16-10-12Z" fill="#bdcae9"/>
+<path d="M0 382q97-36 204-3t216-11 180 16v126H0Z" fill="#81a0ca"/>
+<g opacity=".83"><use href="#pine" transform="translate(21 401) scale(.73)"/><use href="#pine" transform="translate(55 397) scale(.55)"/><use href="#pine" transform="translate(570 385) scale(.76)"/><use href="#pine" transform="translate(526 395) scale(.5)"/></g>
+<path d="M0 412q169-18 294-5t306-15v118H0Z" fill="url(#snow)"/>
+<g><use href="#house" transform="translate(75 379) scale(.7)"/><use href="#house" transform="translate(535 389) scale(.62)"/><use href="#house" transform="translate(575 397) scale(.48)"/></g>
+<path d="M0 447q112-12 223 2t210-5 171 7M0 473q120-15 235 0t365-2" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/>
+<g id="ship" style="transform:translate(80px,344px)"><g class="ship-bob"><g id="sleigh-art">
+<path d="M161 46q34 2 54-12m67-1q8-7 26-10" stroke="#ffe29a" stroke-width="2" fill="none"/>
+<g class="deer-float-a"><use href="#deer" transform="translate(199 2) scale(.94)"/></g><g class="deer-float-b"><use href="#deer" transform="translate(295 -6) scale(.91)"/></g>
+<path d="M50 65h115q17 0 21-10M63 62l-3 13m92-15 6 12M42 78h134q18 0 22-14" fill="none" stroke="#ffcb72" stroke-linecap="round" stroke-width="5"/>
+<path d="M68 41Q52 15 80 13q18-12 31 14l14 20Z" fill="#ad556c"/>
+<path d="M64 28H52v20h24V29H64m-4-5q-10-10-6-3l6 3q12-10 10-3" fill="#70baaa" stroke="#ffeea7" stroke-width="2"/>
+<path d="M117 23q-15 1-18 24l38 9 5-18-12-11Z" fill="#c73c56"/>
+<g class="santa-wave"><path d="M128 28q12 2 25 12" stroke="#d7465a" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="157" cy="41" r="4.7" fill="#f3e8e2"/></g>
+<circle cx="122" cy="12" r="12" fill="#f1bc9c"/>
+<path d="M111 10q-3 17 11 25 14-4 15-17-6 1-12-1l-2 6q-6-6-12-13Z" fill="#fff5ed"/>
+<circle class="santa-eye-normal" cx="128" cy="11.5" r="1.6" fill="#322849"/><circle cx="133" cy="16" r="3" fill="#ee9e8b"/>
+<g class="santa-grumble">
+ <path d="M123 8l8 3m-4 2l2-.4m-5 9q4-4 8-1" fill="none" stroke="#402239" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+ <g class="santa-puff" fill="#fff9ed" stroke="#e4d4f8" stroke-width="1.3">
+  <path d="M99 21q-8-2-9-7-8 6-12-1-3-6 4-8-1-6 6-6 4 0 5 5 8-1 10 5 1 4-4 6Z"/>
+  <circle cx="69" cy="1" r="3.2"/><circle cx="62" cy="-5" r="1.8"/>
+ </g>
+</g>
+<path d="M107 9q1-14 13-18 7 2 13 15Z" fill="#d64458"/><path d="M107 9l26-4" stroke="#fff5ed" stroke-width="5" stroke-linecap="round"/><circle cx="109" cy="-4" r="4.2" fill="#fff5ed"/>
+<path d="M32 43q20 13 65 6l70-10q10 20-13 26H54Q40 62 32 43Z" fill="#a6314d" stroke="#ffcc77" stroke-width="3"/>
+<path d="M49 54q30 7 94-3" fill="none" stroke="#e5777e" stroke-width="2"/>
+</g></g></g>
+<g id="encore" stroke-linejoin="round">
+  <circle cx="300" cy="271" r="130" fill="#ffb263" opacity=".12"/>
+  <circle cx="300" cy="271" r="116" fill="#fff2bb" opacity=".14"/>
+  <ellipse cx="301" cy="365" rx="87" ry="16" fill="#101c42" opacity=".5"/>
+  <path d="M219 357q0-56 49-69h65q41 9 52 69q-8 11-82 12t-84-12Z" fill="#c7364f" stroke="#78243e" stroke-width="4"/>
+  <path d="M286 346h28v21h-28Z" fill="#fff2df"/><path d="M222 354q37 12 160 0" stroke="#47233a" stroke-width="15" fill="none"/>
+  <path d="M286 347h29v19h-29Z" fill="#ffce69"/><path d="M293 352h15v9h-15Z" fill="#6a3036"/>
+  <path d="M240 308q-25-15-39-50" stroke="#c7364f" stroke-width="25" stroke-linecap="round" fill="none"/><path d="M208 276l-17 9" stroke="#fff1dc" stroke-width="13" stroke-linecap="round"/>
+  <path d="M202 270q-15 10-25-8l-10-17q-3-10 5-12l9 11-1-24q6-9 11 0l4 16 4-15q5-4 9 3l-1 20q12-9 15-2t-14 22Z" fill="#fff1dc" stroke="#ac6b65" stroke-width="2.4"/>
+  <circle cx="301" cy="244" r="67" fill="#f7bf9a" stroke="#a66765" stroke-width="3"/>
+  <circle cx="237" cy="254" r="13" fill="#efae90"/><circle cx="365" cy="254" r="13" fill="#efae90"/>
+  <path d="M239 254q-8 20 3 38 8 33 43 43l16 10q51-16 61-53 8-18 2-40-9 14-22 16-13-20-41-13-25-7-41 13-15-3-21-14Z" fill="#fff3e9" stroke="#d29589" stroke-width="2.5"/>
+  <path d="M242 204q-9-46 50-68 52 1 76 63-56-22-126 5Z" fill="#cf3856" stroke="#882747" stroke-width="4"/>
+  <path d="M246 195q-23-31-50-25 11-25 38-18 38-12 59-16Z" fill="#c93551"/>
+  <circle cx="198" cy="169" r="16" fill="#fff3e9" stroke="#d1958b" stroke-width="2"/>
+  <path d="M240 206q57-25 125-4" stroke="#fff3e9" stroke-width="21" stroke-linecap="round" fill="none"/>
+  <path d="M261 223q12-9 22-3m34 0q11-7 23 2" fill="none" stroke="#fff3e9" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="273" cy="240" r="6" fill="#392437"/><circle cx="271.5" cy="238.4" r="1.5" fill="#fff"/>
+  <g id="right-open"><circle cx="328" cy="240" r="6" fill="#392437"/><circle cx="326.5" cy="238.4" r="1.5" fill="#fff"/></g>
+  <path id="right-closed" d="M317 241q11-12 22 0" fill="none" stroke="#392437" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="255" cy="259" rx="10" ry="5" fill="#e77b7e"/><ellipse cx="346" cy="259" rx="10" ry="5" fill="#e77b7e"/>
+  <path d="M281 276q20 18 40-1-3 22-20 22-13 0-20-21Z" fill="#8d3c49"/>
+  <path d="M301 259q-16-8-33 7t-16 8q21 13 49-3 28 16 49 3-10 0-16-8-17-15-33-7Z" fill="#fffdf5" stroke="#efcab7" stroke-width="2"/>
+  <ellipse cx="301" cy="254" rx="11" ry="8" fill="#e89083"/>
+  <g id="encore-spark" fill="#fff5ab"><use href="#star" transform="translate(368 227) scale(2.4)"/><use href="#star" transform="translate(387 248) scale(1)"/><use href="#star" transform="translate(369 257) scale(.8)"/></g>
+</g>
+<g id="encore-flight">
+  <path d="M-140 93Q-50 94 46 59M-79 112q77-13 104-30" stroke="#ffd98b" stroke-width="3" opacity=".7" fill="none"/>
+  <use href="#star" transform="translate(-54 81) scale(.9)" fill="#ffdc81"/><use href="#star" transform="translate(4 91) scale(.75)" fill="#ffdc81"/>
+  <use href="#sleigh-art"/>
+</g>
+<g id="party" fill="#ffe095"><use href="#star" transform="translate(402 54) scale(3)"/><use href="#star" transform="translate(528 44) scale(2)"/><use href="#star" transform="translate(550 124) scale(1.5)"/><use href="#star" transform="translate(362 110) scale(2)"/></g>
+<g id="grumble-close" stroke-linejoin="round">
+ <rect width="600" height="510" fill="#101735" opacity=".74"/>
+ <circle cx="300" cy="245" r="170" fill="#653951" opacity=".83"/>
+ <circle cx="300" cy="245" r="162" fill="none" stroke="#ffc27d" stroke-opacity=".6" stroke-width="3"/>
+ <g id="grumble-face"><g transform="translate(-128,-89) scale(1.42)">
+  <circle cx="301" cy="244" r="67" fill="#f7bf9a" stroke="#a66765" stroke-width="3"/>
+  <circle cx="237" cy="254" r="13" fill="#efae90"/><circle cx="365" cy="254" r="13" fill="#efae90"/>
+  <path d="M239 254q-8 20 3 38 8 33 43 43l16 10q51-16 61-53 8-18 2-40-9 14-22 16-13-20-41-13-25-7-41 13-15-3-21-14Z" fill="#fff3e9" stroke="#d29589" stroke-width="2.5"/>
+  <path d="M242 204q-9-46 50-68 52 1 76 63-56-22-126 5Z" fill="#cf3856" stroke="#882747" stroke-width="4"/>
+  <path d="M246 195q-23-31-50-25 11-25 38-18 38-12 59-16Z" fill="#c93551"/>
+  <circle cx="198" cy="169" r="16" fill="#fff3e9" stroke="#d1958b" stroke-width="2"/>
+  <path d="M240 206q57-25 125-4" stroke="#fff3e9" stroke-width="21" stroke-linecap="round" fill="none"/>
+
+  <path d="M259 220q10-3 24 9m34 0q13-12 24-9" fill="none" stroke="#fff5e7" stroke-width="8" stroke-linecap="round"/>
+  <path d="M262 240q10-6 20 1m37 0q10-7 20-1" fill="none" stroke="#4b263a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M285 290q7-10 15-7 9-3 16 7" fill="none" stroke="#873b4a" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="253" cy="257" rx="12" ry="6" fill="#e97d7d"/><ellipse cx="348" cy="257" rx="12" ry="6" fill="#e97d7d"/>
+  <path d="M301 259q-16-8-33 7t-16 8q21 13 49-3 28 16 49 3-10 0-16-8-17-15-33-7Z" fill="#fffdf5" stroke="#efcab7" stroke-width="2"/>
+  <ellipse cx="301" cy="254" rx="11" ry="8" fill="#e89083"/>
+
+ </g></g>
+ <path class="nose-cloud left" d="M280 285q-17 4-23 17m14-29q-22 0-32 9" stroke="#fff3ed" stroke-width="6" stroke-linecap="round" fill="none"/>
+ <path class="nose-cloud right" d="M321 285q17 4 23 17m-14-29q22 0 32 9" stroke="#fff3ed" stroke-width="6" stroke-linecap="round" fill="none"/>
+</g>
+</svg>
+<p class="greeting" aria-hidden="true">Merry Christmas!</p>
+<div class="plot"><span>そりの高さ</span><progress id="altitude" max="50" value="0" aria-label="そりの高さ"></progress><span id="height-label">地上</span></div>
+</div>
+<div class="panel">
+<section id="setup">
+<div class="kicker">1人ずつ　・　10問か50問</div><h2>サンタを星空へ<br>とどけよう！</h2>
+<p class="sub">九九の答えを、数字で入力。制限時間はありません。</p>
+<p class="rule"><b>↑</b><span>正解するたび、そりが少しずつ上がる。</span></p>
+<p class="rule"><b>↓</b><span>まちがえると、そりは地上に戻る。</span></p>
+<p class="rule"><b>★</b><span>選んだコースで全問正解すると、空の彼方へ！</span></p>
+<div class="controls">
+<fieldset class="course"><legend>何問に挑戦する？</legend>
+<label><input type="radio" name="course" id="course10" value="10" checked>お試し10問</label>
+<label><input type="radio" name="course" id="course50" value="50">本番50問</label>
+</fieldset>
+<div id="ranking-input" hidden><label for="nickname">ニックネーム（任意）</label>
+<input id="nickname" maxlength="16" autocomplete="off" placeholder="例：トナカイ1号">
+<p class="tiny">50問コースで、入力したときだけ得点をのこします。本名はいりません。</p></div>
+<button class="primary full" id="start" type="button">お試し10問スタート！</button>
+</div></section>
+<section id="play" hidden>
+<div class="stats">
+<div class="stat">問題<strong id="count">1 / 50</strong></div>
+<div class="stat">得点<strong id="score">0 / 50</strong></div>
+<div class="stat">連続正解<strong id="streak">0</strong></div>
+</div>
+<div id="equation" class="equation" aria-live="polite"></div>
+<form id="form" novalidate>
+<label for="answer" class="tiny">数字を入力して Enter、または「こたえる」</label>
+<div class="row"><input id="answer" inputmode="none" type="text" autocomplete="off" aria-describedby="equation" maxlength="2" enterkeyhint="done" placeholder="？"><button class="primary" id="submit" type="submit">こたえる</button></div>
+</form>
+<p id="feedback" role="status" aria-live="polite"></p>
+<div id="keys" class="keypad" aria-label="数字キー"></div>
+<div class="actions"><button class="ghost" id="stop" type="button">はじめの画面へ</button></div>
+</section>
+<section id="result" hidden>
+<div class="kicker">フライト結果</div><h2 id="result-title" tabindex="-1"></h2>
+<p class="total" id="total"></p><p class="sub" id="result-desc"></p>
+<details id="review" hidden><summary>まちがえた問題を見直す</summary><ul id="errors"></ul></details>
+<div class="actions"><button class="ghost" id="replay-ending" type="button" hidden>エンディングをもう一度</button><button class="primary" id="replay" type="button">もう一度／つぎの人</button></div>
+</section>
+<details id="ranking"><summary>50問コースの得点ランキング</summary><ol id="scores"></ol><p class="tiny" id="storage-status" hidden></p><button class="ghost" id="clear-scores" type="button" hidden>ランキングを消す</button></details>
+</div></div>
+<p class="footer">九九 1の段〜9の段　/　同じ式は1回ずつ　/　得点は1問1点</p>
+</main>
+<script>
+'use strict';
+const RANKED=50, STORE='manabiyatsubame.christmasKuku.v1';
+const $=id=>document.getElementById(id);
+const dom={setup:$('setup'),play:$('play'),result:$('result'),eq:$('equation'),answer:$('answer'),count:$('count'),score:$('score'),streak:$('streak'),fb:$('feedback'),alt:$('altitude'),altLabel:$('height-label'),ship:$('ship'),scene:$('scene')};
+const reduce=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mode='setup',run=null,pending=0,locked=false,stored=true;
+function deck(limit){
+ const all=[];
+ for(let a=1;a<=9;a++)for(let b=1;b<=9;b++)all.push([a,b]);
+ for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]];}
+ return all.slice(0,limit);
+}
+function readScores(){
+ try{const val=JSON.parse(localStorage.getItem(STORE)||'[]');return Array.isArray(val)?val.filter(x=>x&&typeof x.name==='string'&&Number.isInteger(x.score)&&x.score>=0&&x.score<=RANKED).slice(0,20):[];}
+ catch{stored=false;return [];}
+}
+let entries=readScores();
+function writeScores(){
+ try{localStorage.setItem(STORE,JSON.stringify(entries));stored=true;}
+ catch{stored=false;}
+}
+function drawScores(){
+ const ol=$('scores');ol.replaceChildren();
+ if(!entries.length){const item=document.createElement('li');item.textContent='まだ記録がありません。';ol.append(item);}
+ else entries.forEach((r,i)=>{const item=document.createElement('li');item.textContent=r.name+'　'+r.score+'点'+(r.score===RANKED?' ★':'');item.value=i&&r.score===entries[i-1].score?ol.lastElementChild.value:i+1;ol.append(item);});
+ $('storage-status').hidden=stored;
+ $('storage-status').textContent='保存できない設定です。記録はこのページを閉じるまで見られます。';
+ $('clear-scores').hidden=!entries.length;
+}
+function screen(which){
+ mode=which;
+ ['setup','play','result'].forEach(k=>dom[k].hidden=k!==which);
+ $('ranking').hidden=which==='play';
+}
+function setAltitude(value,landing=false){
+ const limit=run?.limit??courseLimit(), level=value/limit;
+ dom.alt.max=limit;dom.alt.value=value;dom.altLabel.textContent=value?value+' / '+limit:'地上';
+ dom.ship.classList.toggle('landing',landing);dom.ship.style.setProperty('--x',(80+level*77.5)+'px');
+ dom.ship.style.setProperty('--y',(344-level*252.5)+'px');
+ dom.ship.style.transform='translate(var(--x),var(--y))';
+}
+function courseLimit(){return $('course50').checked?50:10;}
+function refreshCourse(){const limit=courseLimit();$('ranking-input').hidden=limit!==RANKED;$('start').textContent=(limit===10?'お試し':'本番')+limit+'問スタート！';if(!run)setAltitude(0);}
+function start(){
+ clearTimeout(pending);
+ const limit=courseLimit();
+ run={limit,items:deck(limit),index:0,points:0,streak:0,max:0,errors:[],name:limit===RANKED?$('nickname').value.trim().slice(0,16):''};
+ dom.score.textContent='0 / '+limit;dom.streak.textContent='0';
+ dom.ship.classList.remove('launch');dom.scene.classList.remove('celebrate','ride-home');
+ setAltitude(0); screen('play'); showQuestion();
+}
+function focusAnswer(){if(!window.matchMedia("(pointer: coarse)").matches)dom.answer.focus({preventScroll:true});}
+function showQuestion(){
+ const [a,b]=run.items[run.index];
+ dom.count.textContent=(run.index+1)+' / '+run.limit;
+ dom.eq.textContent=a+' × '+b+' =';
+ dom.fb.className='';dom.fb.textContent='';dom.answer.value='';
+ lock(false);focusAnswer();
+}
+function lock(state){
+ locked=state;
+ dom.answer.readOnly=state;
+ $('submit').disabled=state;
+ $('keys').querySelectorAll('button').forEach(b=>b.disabled=state);
+}
+function normalize(s){return s.replace(/[０-９]/g,x=>String(x.charCodeAt(0)-65296)).replace(/[^0-9]/g,'').slice(0,2);}
+function submit(){
+ if(mode!=='play'||locked)return;
+ const typed=normalize(dom.answer.value);
+ if(!typed){dom.fb.className='';dom.fb.textContent='数字を入れてね。';focusAnswer();return;}
+ lock(true);
+ const [a,b]=run.items[run.index], correct=a*b;
+ if(Number(typed)===correct){
+  run.points++;run.streak++;run.max=Math.max(run.streak,run.max);
+  dom.fb.className='yes';dom.fb.textContent='○ 正解！ そりが上がったよ。';
+  setAltitude(run.streak);
+ }else{
+  run.errors.push({a,b,typed,correct});run.streak=0;
+  dom.fb.className='no';dom.fb.textContent='答えは '+correct+'。地上からもう一度上がろう。';
+  setAltitude(0,true);
+ }
+ dom.score.textContent=run.points+' / '+run.limit;dom.streak.textContent=run.streak;
+ const delay=Number(typed)===correct?290:1150;
+ pending=setTimeout(()=>{run.index++;if(run.index===run.limit)finish();else showQuestion();},delay);
+}
+function playEnding(){
+ if(!run || run.index!==run.limit)return;
+ dom.scene.classList.remove('celebrate','ride-home');
+ void dom.scene.offsetWidth;
+ dom.scene.classList.add(run.points===run.limit?'celebrate':'ride-home');
+ if(window.matchMedia('(max-width:740px)').matches){
+  const bounds=dom.scene.getBoundingClientRect();
+  if(bounds.top<0||bounds.bottom>window.innerHeight)dom.scene.scrollIntoView({block:'start',behavior:'instant'});
+ }
+}
+$('replay-ending').addEventListener('click',playEnding);
+function finish(){
+ const perfect=run.points===run.limit;
+ $('replay-ending').hidden=false;
+ playEnding();
+ $('result-title').textContent=perfect?'パーフェクト！':run.limit+'問クリア！';
+ $('total').textContent=run.points+' / '+run.limit+'点';
+ $('result-desc').textContent=perfect?'サンタから、メリークリスマス！':'最高 '+run.max+'問連続正解。次は、もっと高く飛べるかな？';
+ $('review').hidden=!run.errors.length;$('review').open=false;$('errors').replaceChildren();
+ run.errors.forEach(({a,b,typed,correct})=>{const li=document.createElement('li');li.textContent=a+' × '+b+' ＝ '+correct+' （きみの答え：'+typed+'）';$('errors').append(li);});
+ if(run.name){entries.push({name:run.name,score:run.points});entries.sort((a,b)=>b.score-a.score);entries=entries.slice(0,20);writeScores();}
+ drawScores();screen('result');$('result-title').focus({preventScroll:true});
+}
+function reset(){
+ clearTimeout(pending);run=null;locked=false;
+ dom.ship.classList.remove('launch');dom.scene.classList.remove('celebrate','ride-home');setAltitude(0);
+ dom.score.textContent='0 / '+courseLimit();dom.streak.textContent='0';
+ $('nickname').value='';screen('setup');$('start').focus({preventScroll:true});
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();submit();});
+dom.answer.addEventListener('input',()=>{dom.answer.value=normalize(dom.answer.value);});
+dom.answer.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.repeat)e.preventDefault();});
+['1','2','3','4','5','6','7','8','9','clear','0','delete'].forEach(k=>{
+ const b=document.createElement('button');b.type='button';b.dataset.key=k;b.textContent=k==='clear'?'消す':k==='delete'?'⌫':k;
+ if(k==='delete')b.setAttribute('aria-label','最後の数字を消す');
+ b.addEventListener('click',()=>{if(locked||mode!=='play')return;
+  const input=dom.answer;
+  if(k==='clear')input.value='';
+  else if(k==='delete')input.value=input.value.slice(0,-1);
+  else if(input.value.length<2)input.value+=k;
+  focusAnswer();
+ });$('keys').append(b);
+});
+$('course10').addEventListener('change',refreshCourse);
+$('course50').addEventListener('change',refreshCourse);
+$('start').addEventListener('click',start);
+$('nickname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();start();}});
+$('replay').addEventListener('click',reset);
+$('stop').addEventListener('click',()=>{if(window.confirm('今の挑戦をやめますか？ 得点は保存しません。'))reset();});
+$('clear-scores').addEventListener('click',()=>{if(window.confirm('このブラウザのランキングをすべて消しますか？')){entries=[];writeScores();drawScores();}});
+const stars=$('stars'),svg='http://www.w3.org/2000/svg';
+for(let i=0;i<76;i++){const n=document.createElementNS(svg,i%8?'circle':'use');const x=(i*167+38)%599,y=(i*71+13)%344;
+ if(i%8){n.setAttribute('cx',x);n.setAttribute('cy',y);n.setAttribute('r',i%5===0?'2.2':'.9');}
+ else{n.setAttribute('href','#star');n.setAttribute('transform','translate('+x+' '+y+') scale(.7)');}
+ n.setAttribute('opacity',.36+(i%7)*.085);stars.append(n);
+}
+if(reduce())$('scene').setAttribute('data-motion','reduced');
+refreshCourse();
+drawScores();
+</script>
+</body></html>
