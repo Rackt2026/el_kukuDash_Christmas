@@ -264,7 +264,7 @@ summary{cursor:pointer;font-weight:800;color:#ffdeb1}
 </div>
 <div class="panel">
 <section id="setup">
-<div class="kicker">1人ずつ　・　10問か50問</div><h2>サンタを星空へ<br>とどけよう！</h2>
+<div class="kicker">1人ずつ　・　10問・20問・50問</div><h2>サンタを星空へ<br>とどけよう！</h2>
 <p class="sub">九九の答えを、数字で入力。制限時間はありません。</p>
 <p class="rule"><b>↑</b><span>正解するたび、そりが少しずつ上がる。</span></p>
 <p class="rule"><b>↓</b><span>まちがえると、そりは地上に戻る。</span></p>
@@ -272,6 +272,7 @@ summary{cursor:pointer;font-weight:800;color:#ffdeb1}
 <div class="controls">
 <fieldset class="course"><legend>何問に挑戦する？</legend>
 <label><input type="radio" name="course" id="course10" value="10" checked>お試し10問</label>
+<label><input type="radio" name="course" id="course20" value="20">練習20問</label>
 <label><input type="radio" name="course" id="course50" value="50">本番50問</label>
 </fieldset>
 <div id="ranking-input" hidden><label for="nickname">ニックネーム（任意）</label>
@@ -346,8 +347,8 @@ function setAltitude(value,landing=false){
  dom.ship.style.setProperty('--y',(344-level*252.5)+'px');
  dom.ship.style.transform='translate(var(--x),var(--y))';
 }
-function courseLimit(){return $('course50').checked?50:10;}
-function refreshCourse(){const limit=courseLimit();$('ranking-input').hidden=limit!==RANKED;$('start').textContent=(limit===10?'お試し':'本番')+limit+'問スタート！';if(!run)setAltitude(0);}
+function courseLimit(){return Number(document.querySelector('input[name="course"]:checked').value);}
+function refreshCourse(){const limit=courseLimit();$('ranking-input').hidden=limit!==RANKED;$('start').textContent=({10:'お試し',20:'練習',50:'本番'}[limit])+limit+'問スタート！';if(!run)setAltitude(0);}
 function start(){
  clearTimeout(pending);
  const limit=courseLimit();
@@ -433,8 +434,7 @@ dom.answer.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.repeat)e.prevent
   focusAnswer();
  });$('keys').append(b);
 });
-$('course10').addEventListener('change',refreshCourse);
-$('course50').addEventListener('change',refreshCourse);
+document.querySelectorAll('input[name="course"]').forEach(input=>input.addEventListener('change',refreshCourse));
 $('start').addEventListener('click',start);
 $('nickname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();start();}});
 $('replay').addEventListener('click',reset);
