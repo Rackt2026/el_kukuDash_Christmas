@@ -140,10 +140,11 @@ summary{cursor:pointer;font-weight:800;color:#ffdeb1}
  #play #feedback{margin:3px 0 5px}
  #play .actions{margin-top:7px}
 }
+.sound-toggle{margin-inline-start:auto;flex:none;padding:0 10px;min-height:38px;font-size:.78rem;border:1px solid #7785a7;color:#fff8ea;background:#303a63;white-space:nowrap}.sound-toggle[aria-pressed="false"]{background:#1d2646;color:#e3e9fd}
 </style>
 </head>
 <body><main>
-<header><div><div class="tag">まなびやつばめ　|　クリスマス特別編</div><h1>九九ダッシュ <span>サンタと星空へ！</span></h1></div></header>
+<header><div><div class="tag">まなびやつばめ　|　クリスマス特別編</div><h1>九九ダッシュ <span>サンタと星空へ！</span></h1></div><button type="button" class="sound-toggle" id="sound" aria-pressed="true" aria-label="効果音と音楽">音：オン</button></header>
 <div class="grid">
 <div class="scene" id="scene">
 <svg viewBox="0 0 600 510" aria-hidden="true">
@@ -309,6 +310,68 @@ summary{cursor:pointer;font-weight:800;color:#ffdeb1}
 'use strict';
 const RANKED=50, STORE='manabiyatsubame.christmasKuku.v1';
 const $=id=>document.getElementById(id);
+
+const music=(()=>{
+ const Audio=window.AudioContext||window.webkitAudioContext;
+ let ctx,output,group,muted=false;
+ const control=$('sound');
+ function label(){control.textContent=muted?'音：オフ':'音：オン';control.setAttribute('aria-pressed',String(!muted));}
+ if(!Audio)control.hidden=true;
+ function unlock(){
+  if(muted||!Audio)return;
+  try{
+   if(!ctx||ctx.state==='closed'){
+    ctx=new Audio();output=ctx.createGain();output.gain.value=.55;output.connect(ctx.destination);group=null;
+   }
+   if(ctx.state!=='running')ctx.resume().catch(()=>{});
+  }catch{}
+ }
+ function stop(){
+  if(group&&ctx){
+   const old=group;group=null;const now=ctx.currentTime;
+   old.gain.setTargetAtTime(.0001,now,.016);
+   setTimeout(()=>old.disconnect(),110);
+  }
+ }
+ function begin(){
+  if(muted||!ctx||ctx.state==='closed')return null;
+  stop();group=ctx.createGain();group.connect(output);
+  return ctx.currentTime+.015;
+ }
+ function tone(t,d,f,amp,type='sine',end=null){
+  const osc=ctx.createOscillator(),level=ctx.createGain();
+  osc.type=type;osc.frequency.setValueAtTime(f,t);
+  if(end)osc.frequency.exponentialRampToValueAtTime(end,t+d*.91);
+  level.gain.setValueAtTime(.0001,t);
+  level.gain.exponentialRampToValueAtTime(amp,t+.014);
+  level.gain.exponentialRampToValueAtTime(.0001,t+d);
+  osc.connect(level);level.connect(group);osc.onended=()=>{osc.disconnect();level.disconnect();};
+  osc.start(t);osc.stop(t+d+.01);
+ }
+ const hz=n=>440*2**((n-69)/12);
+ function bell(t,n,d,v){tone(t,d,hz(n),v,'sine');tone(t,d*.65,hz(n)*2.01,v*.20,'sine');}
+ function correct(){const t=begin();if(t===null)return;bell(t,84,.16,.17);bell(t+.065,91,.205,.12);}
+ function fall(){const t=begin();if(t===null)return;tone(t,.51,1047,.19,'sine',164);tone(t,.40,1568,.045,'triangle',185);}
+ function finale(){
+  const t=begin();if(t===null)return;
+  const quarter=.355;
+  const melody=[[0,72],[.5,76],[1,79],[1.5,84],[2.25,83],[3,81],[3.5,79],
+   [4,77],[4.5,81],[5,84],[5.5,86],[6.5,84],[7.25,81],[8,79],[8.5,83],[9.25,86],[10,88],
+   [11,86],[11.5,83],[12,84],[12.5,88],[13,91],[14,89],[14.5,88],[15,86],[15.5,83],[16,84],[17,88],[18,91],[19,96]];
+  melody.forEach(([beat,n],i)=>bell(t+beat*quarter,n,i===melody.length-1?.46:.225,.127));
+  // Bouncy bass, off-beat chords, and a bell lift for the final flight.
+  const chords=[[48,60,64,67],[45,57,60,64],[41,57,60,65],[43,59,62,67],[48,60,64,67]];
+  for(let beat=0;beat<20;beat++){
+   const [root,...triad]=chords[Math.floor(beat/4)];
+   if(beat%2===0)tone(t+beat*quarter,.23,hz(root+(beat%4===2?7:0)),.09,'triangle');
+   else triad.forEach(n=>tone(t+(beat+.04)*quarter,.13,hz(n),.029,'triangle'));
+  }
+  [96,100,103].forEach((n,i)=>bell(t+6.87+i*.103,n,.20,.075));
+ }
+ control.addEventListener('click',()=>{muted=!muted;label();if(muted)stop();else{unlock();correct();}});
+ return {unlock,stop,correct,fall,finale};
+})();
+
 const dom={setup:$('setup'),play:$('play'),result:$('result'),eq:$('equation'),answer:$('answer'),count:$('count'),score:$('score'),streak:$('streak'),fb:$('feedback'),alt:$('altitude'),altLabel:$('height-label'),ship:$('ship'),scene:$('scene')};
 const reduce=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let mode='setup',run=null,pending=0,locked=false,stored=true;
@@ -350,6 +413,7 @@ function setAltitude(value,landing=false){
 function courseLimit(){return Number(document.querySelector('input[name="course"]:checked').value);}
 function refreshCourse(){const limit=courseLimit();$('ranking-input').hidden=limit!==RANKED;$('start').textContent=({10:'お試し',20:'練習',50:'本番'}[limit])+limit+'問スタート！';if(!run)setAltitude(0);}
 function start(){
+ music.unlock();music.stop();
  clearTimeout(pending);
  const limit=courseLimit();
  run={limit,items:deck(limit),index:0,points:0,streak:0,max:0,errors:[],name:limit===RANKED?$('nickname').value.trim().slice(0,16):''};
@@ -376,16 +440,17 @@ function submit(){
  if(mode!=='play'||locked)return;
  const typed=normalize(dom.answer.value);
  if(!typed){dom.fb.className='';dom.fb.textContent='数字を入れてね。';focusAnswer();return;}
+ music.unlock();
  lock(true);
  const [a,b]=run.items[run.index], correct=a*b;
  if(Number(typed)===correct){
   run.points++;run.streak++;run.max=Math.max(run.streak,run.max);
   dom.fb.className='yes';dom.fb.textContent='○ 正解！ そりが上がったよ。';
-  setAltitude(run.streak);
+  setAltitude(run.streak);music.correct();
  }else{
   run.errors.push({a,b,typed,correct});run.streak=0;
   dom.fb.className='no';dom.fb.textContent='答えは '+correct+'。地上からもう一度上がろう。';
-  setAltitude(0,true);
+  setAltitude(0,true);music.fall();
  }
  dom.score.textContent=run.points+' / '+run.limit;dom.streak.textContent=run.streak;
  const delay=Number(typed)===correct?290:1150;
@@ -395,13 +460,15 @@ function playEnding(){
  if(!run || run.index!==run.limit)return;
  dom.scene.classList.remove('celebrate','ride-home');
  void dom.scene.offsetWidth;
- dom.scene.classList.add(run.points===run.limit?'celebrate':'ride-home');
+ const perfect=run.points===run.limit;
+ dom.scene.classList.add(perfect?'celebrate':'ride-home');
+ if(perfect)music.finale();
  if(window.matchMedia('(max-width:740px)').matches){
   const bounds=dom.scene.getBoundingClientRect();
   if(bounds.top<0||bounds.bottom>window.innerHeight)dom.scene.scrollIntoView({block:'start',behavior:'instant'});
  }
 }
-$('replay-ending').addEventListener('click',playEnding);
+$('replay-ending').addEventListener('click',()=>{music.unlock();playEnding();});
 function finish(){
  const perfect=run.points===run.limit;
  $('replay-ending').hidden=false;
@@ -415,6 +482,7 @@ function finish(){
  drawScores();screen('result');$('result-title').focus({preventScroll:true});
 }
 function reset(){
+ music.stop();
  clearTimeout(pending);run=null;locked=false;
  dom.ship.classList.remove('launch');dom.scene.classList.remove('celebrate','ride-home');setAltitude(0);
  dom.score.textContent='0 / '+courseLimit();dom.streak.textContent='0';
