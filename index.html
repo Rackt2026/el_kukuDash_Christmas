@@ -140,11 +140,17 @@ summary{cursor:pointer;font-weight:800;color:#ffdeb1}
  #play #feedback{margin:3px 0 5px}
  #play .actions{margin-top:7px}
 }
-.sound-toggle{margin-inline-start:auto;flex:none;padding:0 10px;min-height:38px;font-size:.78rem;border:1px solid #7785a7;color:#fff8ea;background:#303a63;white-space:nowrap}.sound-toggle[aria-pressed="false"]{background:#1d2646;color:#e3e9fd}
+.sound-toggle{flex:none;padding:0 10px;min-height:38px;font-size:.78rem;border:1px solid #7785a7;color:#fff8ea;background:#303a63;white-space:nowrap}.sound-toggle[aria-pressed="false"]{background:#1d2646;color:#e3e9fd}
+.sound-controls{display:flex;align-items:center;gap:12px;flex:none;margin-inline-start:auto;padding:5px 8px;background:#171e43;border:1px solid #ffffff23;border-radius:12px}
+.volume-control{display:grid;grid-template-columns:auto auto;align-items:center;gap:0 6px;min-width:116px;color:#fff8ea;font-size:.74rem;font-weight:750}
+.volume-control output{text-align:right;min-width:3.4em;font-variant-numeric:tabular-nums}
+.volume-control input{grid-column:1/-1;display:block;width:124px;height:26px;margin:0;accent-color:var(--gold);border:0;cursor:pointer;background:transparent}
+.volume-control input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:740px){header{flex-wrap:wrap;gap:7px}.sound-controls{margin-inline-start:auto;padding:3px 7px;gap:10px}.volume-control input{width:114px;height:24px}}
 </style>
 </head>
 <body><main>
-<header><div><div class="tag">まなびやつばめ　|　クリスマス特別編</div><h1>九九ダッシュ <span>サンタと星空へ！</span></h1></div><button type="button" class="sound-toggle" id="sound" aria-pressed="true" aria-label="効果音と音楽">音：オン</button></header>
+<header><div><div class="tag">まなびやつばめ　|　クリスマス特別編</div><h1>九九ダッシュ <span>サンタと星空へ！</span></h1></div><div class="sound-controls" id="sound-controls"><button type="button" class="sound-toggle" id="sound" aria-pressed="true" aria-label="効果音と音楽">音：オン</button><label class="volume-control" for="volume"><span>音量</span><output id="volume-value" for="volume">80%</output><input id="volume" type="range" min="0" max="100" step="5" value="80" aria-label="効果音と音楽の音量"></label></div></header>
 <div class="grid">
 <div class="scene" id="scene">
 <svg viewBox="0 0 600 510" aria-hidden="true">
@@ -314,14 +320,31 @@ const $=id=>document.getElementById(id);
 const music=(()=>{
  const Audio=window.AudioContext||window.webkitAudioContext;
  let ctx,output,group,muted=false;
- const control=$('sound');
+ const control=$('sound'),slider=$('volume'),readout=$('volume-value');
+ const volumeKey=STORE+'.volume';
+ let volume=80;
+ try{const saved=localStorage.getItem(volumeKey);if(saved!==null&&Number.isFinite(Number(saved)))volume=Math.max(0,Math.min(100,Number(saved)));}catch{}
+ slider.value=String(volume);volume=Number(slider.value);readout.textContent=volume+'%';
+ // At 80% the master gain is 2.4 (previously 0.55); a compressor protects loud peaks.
+ function desiredGain(){return volume/100*3;}
+ function setVolume(){
+  volume=Number(slider.value);readout.textContent=volume+'%';
+  if(output&&ctx&&ctx.state!=='closed'){
+   output.gain.cancelScheduledValues(ctx.currentTime);
+   output.gain.setTargetAtTime(desiredGain(),ctx.currentTime,.012);
+  }
+  try{localStorage.setItem(volumeKey,String(volume));}catch{}
+ }
+ slider.addEventListener('input',setVolume);
  function label(){control.textContent=muted?'音：オフ':'音：オン';control.setAttribute('aria-pressed',String(!muted));}
- if(!Audio)control.hidden=true;
+ if(!Audio)$('sound-controls').hidden=true;
  function unlock(){
   if(muted||!Audio)return;
   try{
    if(!ctx||ctx.state==='closed'){
-    ctx=new Audio();output=ctx.createGain();output.gain.value=.55;output.connect(ctx.destination);group=null;
+    ctx=new Audio();output=ctx.createGain();output.gain.value=desiredGain();
+    const limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-4;limiter.knee.value=4;limiter.ratio.value=12;limiter.attack.value=.003;limiter.release.value=.12;
+    output.connect(limiter);limiter.connect(ctx.destination);group=null;
    }
    if(ctx.state!=='running')ctx.resume().catch(()=>{});
   }catch{}
@@ -344,6 +367,8 @@ const music=(()=>{
   if(end)osc.frequency.exponentialRampToValueAtTime(end,t+d*.91);
   level.gain.setValueAtTime(.0001,t);
   level.gain.exponentialRampToValueAtTime(amp,t+.014);
+  level.gain.exponentialRampToValueAtTime(amp*.74,t+d*.28);
+  level.gain.exponentialRampToValueAtTime(amp*.16,t+d*.79);
   level.gain.exponentialRampToValueAtTime(.0001,t+d);
   osc.connect(level);level.connect(group);osc.onended=()=>{osc.disconnect();level.disconnect();};
   osc.start(t);osc.stop(t+d+.01);
